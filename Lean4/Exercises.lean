@@ -1,6 +1,7 @@
 import Lean4.Vec3
 import Lean4.DotProduct
 import Lean4.CrossProduct
+import Lean4.Add
 
 theorem normSq_eq_of_sum_diff_orthogonal (u v : Vec3)
   (h : Vec3.IsOrthogonal (u.add v) (u.sub v)) :
@@ -29,11 +30,6 @@ theorem crossProduct_neg_right (u v : Vec3) :
   unfold Vec3.crossProduct Vec3.neg
   ring
 
-lemma add_neutral_element (u : Vec3) :
-  u.add Vec3.zero = u := by
-  unfold Vec3.add Vec3.zero
-  ring
-
 theorem crossProduct_cyclic_eq (a b c : Vec3)
     (h : (a.add b).add c = Vec3.zero) :
     Vec3.crossProduct a b = Vec3.crossProduct b c ∧
@@ -44,22 +40,22 @@ theorem crossProduct_cyclic_eq (a b c : Vec3)
         simp [Vec3.add, Vec3.neg, Vec3.zero] at h ⊢ <;>
         rcases h with ⟨hx, hy, hz⟩ <;>
         linarith
-    rw [hc, neg_add''', crossProduct_dist_right, crossProduct_self_neg, crossProduct_antisymm, crossProduct_neg_right, add_neutral_element]
+    rw [hc, neg_add''', crossProduct_dist_right, crossProduct_self_neg, crossProduct_antisymm, crossProduct_neg_right, Vec3.add_zero]
   · have hc : a = Vec3.neg (Vec3.add b c) := by
       apply Vec3.ext <;>
         simp [Vec3.add, Vec3.neg, Vec3.zero] at h ⊢ <;>
         rcases h with ⟨hx, hy, hz⟩ <;>
         linarith
-    rw [hc, neg_add''', crossProduct_dist_right, crossProduct_self_neg, crossProduct_antisymm, crossProduct_neg_right, add_neutral_element]
+    rw [hc, neg_add''', crossProduct_dist_right, crossProduct_self_neg, crossProduct_antisymm, crossProduct_neg_right, Vec3.add_zero]
 
 lemma sub_inverse (u : Vec3) :
   Vec3.sub Vec3.zero u = u.neg := by
-  unfold Vec3.sub Vec3.zero Vec3.neg
+  unfold Vec3.sub Vec3.zero Vec3.add Vec3.neg
   ring
 
 lemma sub_neutral (u : Vec3) :
   Vec3.sub u Vec3.zero = u := by
-  unfold Vec3.sub Vec3.zero
+  unfold Vec3.sub Vec3.add Vec3.zero Vec3.neg
   ring
 
 lemma vec3_neg_neg (u : Vec3) :

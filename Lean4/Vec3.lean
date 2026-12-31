@@ -14,8 +14,11 @@ def Vec3.dot (u v : Vec3) : ℝ :=
 def Vec3.add (u v : Vec3) : Vec3 :=
   ⟨u.x + v.x, u.y + v.y, u.z + v.z⟩
 
+def Vec3.neg (u : Vec3) : Vec3 :=
+  ⟨-u.x, -u.y, -u.z⟩
+
 def Vec3.sub (u v : Vec3) : Vec3 :=
-  ⟨u.x - v.x, u.y - v.y, u.z - v.z⟩
+  Vec3.add u (v.neg)
 
 def Vec3.smul (m : ℝ) (u : Vec3) : Vec3 :=
   ⟨m * u.x, m * u.y, m * u.z⟩
@@ -32,9 +35,6 @@ noncomputable def Vec3.cosAngle (u v : Vec3)
 
 noncomputable def Vec3.projection (u v : Vec3) : Vec3 :=
   Vec3.smul (u.dot v / v.normSq) v
-
-def Vec3.neg (u : Vec3) : Vec3 :=
-  ⟨-u.x, -u.y, -u.z⟩
 
 def Vec3.Collinear (u v : Vec3) : Prop :=
   ∃ m : ℝ, u = Vec3.smul m v

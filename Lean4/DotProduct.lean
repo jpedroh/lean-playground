@@ -70,7 +70,7 @@ theorem normSq_add (u v : Vec3) :
 theorem dot_add_sub (u v : Vec3) :
     Vec3.dot (Vec3.add u v) (Vec3.sub u v) =
     Vec3.normSq u - Vec3.normSq v := by
-  unfold Vec3.add Vec3.sub Vec3.normSq Vec3.dot
+  unfold Vec3.sub Vec3.neg Vec3.add Vec3.normSq Vec3.dot
   ring
 
 theorem cosAngle_eq_zero_of_dot_eq_zero

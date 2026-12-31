@@ -35,13 +35,13 @@ theorem crossProduct_dist_right (u v w : Vec3) :
 theorem crossProduct_dist_left_sub (u v w : Vec3) :
     Vec3.crossProduct (u.sub v) (w) =
     (u.crossProduct w).sub (v.crossProduct w) := by
-  unfold Vec3.crossProduct Vec3.sub
+  unfold Vec3.crossProduct Vec3.sub Vec3.add Vec3.neg
   ring
 
 theorem crossProduct_dist_right_sub (u v w : Vec3) :
     Vec3.crossProduct u (v.sub w) =
     (u.crossProduct v).sub (u.crossProduct w) := by
-  unfold Vec3.crossProduct Vec3.sub
+  unfold Vec3.crossProduct Vec3.sub Vec3.add Vec3.neg
   ring
 
 theorem crossProduct_smul_left (m : ℝ) (u v : Vec3) :
