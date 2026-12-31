@@ -29,3 +29,9 @@ theorem Vec3.inverse_add (v : Vec3) :
     (Vec3.neg v).add v = Vec3.zero := by
   unfold Vec3.add Vec3.neg Vec3.zero
   ring
+
+theorem Vec3.add_negative (u v : Vec3) :
+    Vec3.neg (u.add v) =
+    (Vec3.neg u).add (Vec3.neg v) := by
+  unfold Vec3.neg Vec3.add
+  ring

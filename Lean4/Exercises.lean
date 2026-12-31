@@ -16,13 +16,7 @@ theorem orthogonal_add_right (u v w : Vec3)
   (hw : Vec3.IsOrthogonal u w) :
   Vec3.IsOrthogonal u (v.add w) := by
   unfold Vec3.IsOrthogonal at *
-  rw [dot_add_right, hv, hw]
-  ring
-
-lemma neg_add''' (u v : Vec3) :
-    Vec3.neg (u.add v) =
-    (Vec3.neg u).add (Vec3.neg v) := by
-  unfold Vec3.neg Vec3.add
+  rw [Vec3.dotProduct_add_right, hv, hw]
   ring
 
 theorem crossProduct_neg_right (u v : Vec3) :
@@ -40,13 +34,13 @@ theorem crossProduct_cyclic_eq (a b c : Vec3)
         simp [Vec3.add, Vec3.neg, Vec3.zero] at h ⊢ <;>
         rcases h with ⟨hx, hy, hz⟩ <;>
         linarith
-    rw [hc, neg_add''', crossProduct_dist_right, crossProduct_self_neg, crossProduct_antisymm, crossProduct_neg_right, Vec3.add_zero]
+    rw [hc, Vec3.add_negative, crossProduct_dist_right, crossProduct_self_neg, crossProduct_antisymm, crossProduct_neg_right, Vec3.add_zero]
   · have hc : a = Vec3.neg (Vec3.add b c) := by
       apply Vec3.ext <;>
         simp [Vec3.add, Vec3.neg, Vec3.zero] at h ⊢ <;>
         rcases h with ⟨hx, hy, hz⟩ <;>
         linarith
-    rw [hc, neg_add''', crossProduct_dist_right, crossProduct_self_neg, crossProduct_antisymm, crossProduct_neg_right, Vec3.add_zero]
+    rw [hc, Vec3.add_negative, crossProduct_dist_right, crossProduct_self_neg, crossProduct_antisymm, crossProduct_neg_right, Vec3.add_zero]
 
 lemma sub_inverse (u : Vec3) :
   Vec3.sub Vec3.zero u = u.neg := by

@@ -1,6 +1,6 @@
 import Lean4.Vec3
 
-theorem dot_self_nonneg (u : Vec3) :
+theorem Vec3.dotProduct_non_negative (u : Vec3) :
   u.dot u ≥ 0 := by
   unfold Vec3.dot
   have hx : 0 ≤ u.x * u.x := mul_self_nonneg u.x
@@ -8,7 +8,7 @@ theorem dot_self_nonneg (u : Vec3) :
   have hz : 0 ≤ u.z * u.z := mul_self_nonneg u.z
   nlinarith
 
-theorem dot_self_eq_zero_iff (u : Vec3) :
+theorem Vec3.dotProduct_self_eq_zero_iff (u : Vec3) :
   u = ⟨0, 0, 0⟩ ↔ u.dot u = 0 := by
   constructor
   · intro h
@@ -29,18 +29,18 @@ theorem dot_self_eq_zero_iff (u : Vec3) :
     cases u with
     | mk x y z => simp_all
 
-theorem dot_comm (u v : Vec3) :
+theorem Vec3.dotProduct_comm (u v : Vec3) :
   u.dot v = v.dot u := by
     unfold Vec3.dot
     ring
 
-theorem dot_add_right (u v w : Vec3) :
+theorem Vec3.dotProduct_add_right (u v w : Vec3) :
   u.dot (Vec3.add v w) =
   u.dot v + u.dot w := by
     unfold Vec3.dot Vec3.add
     ring
 
-theorem dot_add_left (u v w : Vec3) :
+theorem Vec3.dotProduct_add_left (u v w : Vec3) :
   Vec3.dot (Vec3.add v w) u =
   Vec3.dot u v + Vec3.dot u w := by
     unfold Vec3.dot Vec3.add
