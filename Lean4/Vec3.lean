@@ -1,0 +1,47 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic
+
+structure Vec3 where
+  x : ℝ
+  y : ℝ
+  z : ℝ
+
+def Vec3.zero : Vec3 := ⟨0, 0, 0⟩
+
+def Vec3.dot (u v : Vec3) : ℝ :=
+  u.x * v.x + u.y * v.y + u.z * v.z
+
+def Vec3.add (u v : Vec3) : Vec3 :=
+  ⟨u.x + v.x, u.y + v.y, u.z + v.z⟩
+
+def Vec3.sub (u v : Vec3) : Vec3 :=
+  ⟨u.x - v.x, u.y - v.y, u.z - v.z⟩
+
+def Vec3.smul (m : ℝ) (u : Vec3) : Vec3 :=
+  ⟨m * u.x, m * u.y, m * u.z⟩
+
+def Vec3.normSq (u : Vec3) : ℝ :=
+  u.dot u
+
+noncomputable def Vec3.norm (u : Vec3) : ℝ :=
+  Real.sqrt (Vec3.normSq u)
+
+noncomputable def Vec3.cosAngle (u v : Vec3)
+    (hu : u ≠ Vec3.zero) (hv : v ≠ Vec3.zero) : ℝ :=
+  Vec3.dot u v / (Vec3.norm u * Vec3.norm v)
+
+noncomputable def Vec3.projection (u v : Vec3) : Vec3 :=
+  Vec3.smul (u.dot v / v.normSq) v
+
+def Vec3.neg (u : Vec3) : Vec3 :=
+  ⟨-u.x, -u.y, -u.z⟩
+
+def Vec3.Collinear (u v : Vec3) : Prop :=
+  ∃ m : ℝ, u = Vec3.smul m v
+
+def Vec3.IsOrthogonal (u v : Vec3) : Prop :=
+  Vec3.dot u v = 0
+
+noncomputable def Vec3.angle (u v : Vec3)
+    (hu : u ≠ Vec3.zero) (hv : v ≠ Vec3.zero) : ℝ :=
+  Real.arccos (Vec3.cosAngle u v hu hv)

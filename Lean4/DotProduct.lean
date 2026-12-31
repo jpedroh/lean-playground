@@ -1,36 +1,4 @@
-import Mathlib
-
-structure Vec3 where
-  x : ℝ
-  y : ℝ
-  z : ℝ
-
-def Vec3.zero : Vec3 := ⟨0, 0, 0⟩
-
-def Vec3.dot (u v : Vec3) : ℝ :=
-  u.x * v.x + u.y * v.y + u.z * v.z
-
-def Vec3.add (u v : Vec3) : Vec3 :=
-  ⟨u.x + v.x, u.y + v.y, u.z + v.z⟩
-
-def Vec3.sub (u v : Vec3) : Vec3 :=
-  ⟨u.x - v.x, u.y - v.y, u.z - v.z⟩
-
-def Vec3.smul (m : ℝ) (u : Vec3) : Vec3 :=
-  ⟨m * u.x, m * u.y, m * u.z⟩
-
-def Vec3.normSq (u : Vec3) : ℝ :=
-  u.dot u
-
-noncomputable def Vec3.norm (u : Vec3) : ℝ :=
-  Real.sqrt (Vec3.normSq u)
-
-noncomputable def Vec3.cosAngle (u v : Vec3)
-    (hu : u ≠ Vec3.zero) (hv : v ≠ Vec3.zero) : ℝ :=
-  Vec3.dot u v / (Vec3.norm u * Vec3.norm v)
-
-noncomputable def Vec3.projection (u v : Vec3) : Vec3 :=
-  Vec3.smul (u.dot v / v.normSq) v
+import Lean4.Vec3
 
 theorem dot_self_nonneg (u : Vec3) :
   u.dot u ≥ 0 := by
@@ -114,3 +82,10 @@ theorem cosAngle_eq_zero_of_dot_eq_zero
   unfold Vec3.cosAngle
   rw [h]
   simp
+
+theorem cosAngle_sq (u v : Vec3)
+    (hu : u ≠ Vec3.zero) (hv : v ≠ Vec3.zero) :
+    (Vec3.cosAngle u v hu hv)^2 =
+    (Vec3.dot u v)^2 / (Vec3.norm u * Vec3.norm v)^2 := by
+  unfold Vec3.cosAngle Vec3.norm Vec3.normSq Vec3.dot
+  ring
