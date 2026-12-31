@@ -2,6 +2,7 @@ import Lean4.Vec3
 import Lean4.DotProduct
 import Lean4.CrossProduct
 import Lean4.Add
+import Lean4.Neg
 
 theorem normSq_eq_of_sum_diff_orthogonal (u v : Vec3)
   (h : Vec3.IsOrthogonal (u.add v) (u.sub v)) :
@@ -47,19 +48,12 @@ lemma sub_inverse (u : Vec3) :
   unfold Vec3.sub Vec3.zero Vec3.add Vec3.neg
   ring
 
-lemma sub_neutral (u : Vec3) :
-  Vec3.sub u Vec3.zero = u := by
-  unfold Vec3.sub Vec3.add Vec3.zero Vec3.neg
-  ring
-
-lemma vec3_neg_neg (u : Vec3) :
-  Vec3.neg u.neg = u := by
-  unfold Vec3.neg
-  ring
-
 theorem crossProduct_sum_sub_eq_two_smul (u v : Vec3) :
     Vec3.crossProduct (u.add v) (u.sub v) =
     Vec3.smul 2 (Vec3.crossProduct v u) := by
-  rw [crossProduct_dist_left, crossProduct_dist_right_sub, crossProduct_self, sub_inverse, crossProduct_antisymm, vec3_neg_neg, crossProduct_dist_right_sub, crossProduct_self, sub_neutral]
+  rw [crossProduct_dist_left, crossProduct_dist_right_sub, crossProduct_self]
+  rw [Vec3.sub, Vec3.zero_add]
+  rw [crossProduct_antisymm, Vec3.neg_neg, crossProduct_dist_right_sub, crossProduct_self]
+  simp only [Vec3.sub, Vec3.neg_zero, Vec3.add_zero]
   unfold Vec3.add Vec3.smul
   ring
