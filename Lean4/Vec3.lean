@@ -55,3 +55,13 @@ def Vec3.IsCoplanar (u v w : Vec3) : Prop :=
 
 def Vec3.IsParallel (u v : Vec3) : Prop :=
   ∃ k : ℝ, u = v.smul k
+
+@[ext]
+theorem Vec3.ext (u v : Vec3)
+    (hx : u.x = v.x)
+    (hy : u.y = v.y)
+    (hz : u.z = v.z) :
+    u = v := by
+  cases u
+  cases v
+  simp_all

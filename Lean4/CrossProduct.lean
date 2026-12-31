@@ -9,16 +9,39 @@ theorem crossProduct_self (u : Vec3) :
   unfold Vec3.crossProduct Vec3.zero
   ring
 
+theorem crossProduct_self_neg (u : Vec3) :
+    u.crossProduct u.neg = Vec3.zero := by
+  unfold Vec3.crossProduct Vec3.zero Vec3.neg
+  ring
+
 theorem crossProduct_antisymm (u v : Vec3) :
     Vec3.crossProduct u v =
     Vec3.neg (Vec3.crossProduct v u) := by
   unfold Vec3.crossProduct Vec3.neg
   ring
 
+theorem crossProduct_dist_left (u v w : Vec3) :
+    Vec3.crossProduct (u.add v) (w) =
+    (u.crossProduct w).add (v.crossProduct w) := by
+  unfold Vec3.crossProduct Vec3.add
+  ring
+
 theorem crossProduct_dist_right (u v w : Vec3) :
     Vec3.crossProduct u (v.add w) =
     (u.crossProduct v).add (u.crossProduct w) := by
   unfold Vec3.crossProduct Vec3.add
+  ring
+
+theorem crossProduct_dist_left_sub (u v w : Vec3) :
+    Vec3.crossProduct (u.sub v) (w) =
+    (u.crossProduct w).sub (v.crossProduct w) := by
+  unfold Vec3.crossProduct Vec3.sub
+  ring
+
+theorem crossProduct_dist_right_sub (u v w : Vec3) :
+    Vec3.crossProduct u (v.sub w) =
+    (u.crossProduct v).sub (u.crossProduct w) := by
+  unfold Vec3.crossProduct Vec3.sub
   ring
 
 theorem crossProduct_smul_left (m : ℝ) (u v : Vec3) :
