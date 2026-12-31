@@ -45,3 +45,13 @@ def Vec3.IsOrthogonal (u v : Vec3) : Prop :=
 noncomputable def Vec3.angle (u v : Vec3)
     (hu : u ≠ Vec3.zero) (hv : v ≠ Vec3.zero) : ℝ :=
   Real.arccos (Vec3.cosAngle u v hu hv)
+
+def Vec3.IsCoplanar (u v w : Vec3) : Prop :=
+  ∃ n : Vec3,
+    n ≠ Vec3.zero ∧
+    dot n u = 0 ∧
+    dot n v = 0 ∧
+    dot n w = 0
+
+def Vec3.IsParallel (u v : Vec3) : Prop :=
+  ∃ k : ℝ, u = v.smul k
