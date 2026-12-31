@@ -5,6 +5,8 @@ structure Vec3 where
   y : ℝ
   z : ℝ
 
+def Vec3.zero : Vec3 := ⟨0, 0, 0⟩
+
 def Vec3.dot (u v : Vec3) : ℝ :=
   u.x * v.x + u.y * v.y + u.z * v.z
 
@@ -19,6 +21,16 @@ def Vec3.smul (m : ℝ) (u : Vec3) : Vec3 :=
 
 def Vec3.normSq (u : Vec3) : ℝ :=
   u.dot u
+
+noncomputable def Vec3.norm (u : Vec3) : ℝ :=
+  Real.sqrt (Vec3.normSq u)
+
+noncomputable def Vec3.cosAngle (u v : Vec3)
+    (hu : u ≠ Vec3.zero) (hv : v ≠ Vec3.zero) : ℝ :=
+  Vec3.dot u v / (Vec3.norm u * Vec3.norm v)
+
+noncomputable def Vec3.projection (u v : Vec3) : Vec3 :=
+  Vec3.smul (u.dot v / v.normSq) v
 
 theorem dot_self_nonneg (u : Vec3) :
   u.dot u ≥ 0 := by
@@ -92,3 +104,13 @@ theorem dot_add_sub (u v : Vec3) :
     Vec3.normSq u - Vec3.normSq v := by
   unfold Vec3.add Vec3.sub Vec3.normSq Vec3.dot
   ring
+
+theorem cosAngle_eq_zero_of_dot_eq_zero
+    (u v : Vec3)
+    (hu : u ≠ Vec3.zero)
+    (hv : v ≠ Vec3.zero)
+    (h : Vec3.dot u v = 0) :
+    Vec3.cosAngle u v hu hv = 0 := by
+  unfold Vec3.cosAngle
+  rw [h]
+  simp
