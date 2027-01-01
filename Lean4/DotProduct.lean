@@ -1,4 +1,5 @@
 import Lean4.Vec3
+import Lean4.Add
 
 theorem Vec3.dotProduct_non_negative (u : Vec3) :
   u.dot u ≥ 0 := by
@@ -67,10 +68,16 @@ theorem normSq_add (u v : Vec3) :
   unfold Vec3.add Vec3.normSq Vec3.dot
   ring
 
-theorem dot_add_sub (u v : Vec3) :
+theorem Vec3.dotProduct_negative (u v : Vec3):
+  Vec3.dot u v.neg = - Vec3.dot u v := by
+  unfold Vec3.dot Vec3.neg
+  ring
+
+theorem Vec3.dotProduct_add_sub (u v : Vec3) :
     Vec3.dot (Vec3.add u v) (Vec3.sub u v) =
     Vec3.normSq u - Vec3.normSq v := by
-  unfold Vec3.sub Vec3.neg Vec3.add Vec3.normSq Vec3.dot
+  simp only [Vec3.sub, Vec3.dotProduct_add_left, Vec3.normSq, Vec3.dotProduct_negative]
+  rw [Vec3.dotProduct_comm v u]
   ring
 
 theorem cosAngle_eq_zero_of_dot_eq_zero

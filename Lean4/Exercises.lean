@@ -8,7 +8,7 @@ theorem normSq_eq_of_sum_diff_orthogonal (u v : Vec3)
   (h : Vec3.IsOrthogonal (u.add v) (u.sub v)) :
   Vec3.normSq u = Vec3.normSq v := by
   unfold Vec3.normSq Vec3.IsOrthogonal at *
-  rw [dot_add_sub] at h
+  rw [Vec3.dotProduct_add_sub] at h
   rw [sub_eq_zero] at h
   exact h
 
