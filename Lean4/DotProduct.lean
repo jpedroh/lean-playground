@@ -96,3 +96,13 @@ theorem cosAngle_sq (u v : Vec3)
     (Vec3.dot u v)^2 / (Vec3.norm u * Vec3.norm v)^2 := by
   unfold Vec3.cosAngle Vec3.norm Vec3.normSq Vec3.dot
   ring
+
+lemma Vec3.dot_neg_right (u v : Vec3) :
+  Vec3.dot u v.neg = - (Vec3.dot u v) := by
+  unfold Vec3.dot Vec3.neg
+  ring
+
+theorem Vec3.normSq_parallelogram (u v : Vec3) :
+  Vec3.normSq (Vec3.add u v) + Vec3.normSq (Vec3.sub u v) = 2 * Vec3.normSq u + 2 * Vec3.normSq v := by
+    simp [Vec3.normSq, Vec3.sub, Vec3.dotProduct_add_right, Vec3.dotProduct_add_left, Vec3.dot_neg_right]
+    ring
