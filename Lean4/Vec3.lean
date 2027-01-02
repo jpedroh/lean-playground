@@ -29,8 +29,8 @@ def Vec3.normSq (u : Vec3) : ℝ :=
 noncomputable def Vec3.norm (u : Vec3) : ℝ :=
   Real.sqrt (Vec3.normSq u)
 
-noncomputable def Vec3.cosAngle (u v : Vec3)
-    (hu : u ≠ Vec3.zero) (hv : v ≠ Vec3.zero) : ℝ :=
+noncomputable def Vec3.cosAngle (u v : Vec3) (hu : u ≠ Vec3.zero) (hv : v ≠ Vec3.zero)
+    : ℝ :=
   Vec3.dot u v / (Vec3.norm u * Vec3.norm v)
 
 noncomputable def Vec3.projection (u v : Vec3) : Vec3 :=
@@ -42,26 +42,18 @@ def Vec3.Collinear (u v : Vec3) : Prop :=
 def Vec3.IsOrthogonal (u v : Vec3) : Prop :=
   Vec3.dot u v = 0
 
-noncomputable def Vec3.angle (u v : Vec3)
-    (hu : u ≠ Vec3.zero) (hv : v ≠ Vec3.zero) : ℝ :=
+noncomputable def Vec3.angle (u v : Vec3) (hu : u ≠ Vec3.zero) (hv : v ≠ Vec3.zero) : ℝ :=
   Real.arccos (Vec3.cosAngle u v hu hv)
 
 def Vec3.IsCoplanar (u v w : Vec3) : Prop :=
-  ∃ n : Vec3,
-    n ≠ Vec3.zero ∧
-    dot n u = 0 ∧
-    dot n v = 0 ∧
-    dot n w = 0
+  ∃ n : Vec3, n ≠ Vec3.zero ∧ dot n u = 0 ∧ dot n v = 0 ∧ dot n w = 0
 
 def Vec3.IsParallel (u v : Vec3) : Prop :=
   ∃ k : ℝ, u = v.smul k
 
 @[ext]
-theorem Vec3.ext (u v : Vec3)
-    (hx : u.x = v.x)
-    (hy : u.y = v.y)
-    (hz : u.z = v.z) :
-    u = v := by
+theorem Vec3.ext (u v : Vec3) (hx : u.x = v.x) (hy : u.y = v.y) (hz : u.z = v.z)
+    : u = v := by
   cases u
   cases v
   simp_all

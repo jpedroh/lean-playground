@@ -6,15 +6,15 @@ import Lean4.ScalarTripleProduct
 def Vec3.doubleCrossProduct (u v w : Vec3) : Vec3 :=
   Vec3.crossProduct u (Vec3.crossProduct v w)
 
-theorem doubleCrossProduct_eq_linearCombination (u v w : Vec3) :
-  Vec3.doubleCrossProduct u v w =
-    Vec3.sub (Vec3.smul (Vec3.dot u w) v) (Vec3.smul (Vec3.dot u v) w) := by
+theorem doubleCrossProduct_eq_linearCombination (u v w : Vec3)
+    : Vec3.doubleCrossProduct u v w
+      = Vec3.sub (Vec3.smul (Vec3.dot u w) v) (Vec3.smul (Vec3.dot u v) w) := by
   unfold Vec3.doubleCrossProduct Vec3.crossProduct Vec3.smul Vec3.dot Vec3.sub
   ring
 
 theorem doubleCrossProduct_coplanarity (u v w : Vec3)
-    (h : Vec3.crossProduct v w ≠ Vec3.zero) :
-    Vec3.IsCoplanar (Vec3.doubleCrossProduct u v w) v w := by
+    (h : Vec3.crossProduct v w ≠ Vec3.zero)
+    : Vec3.IsCoplanar (Vec3.doubleCrossProduct u v w) v w := by
   unfold Vec3.IsCoplanar
   use Vec3.crossProduct v w
   constructor
