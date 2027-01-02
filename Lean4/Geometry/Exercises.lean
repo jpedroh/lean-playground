@@ -1,8 +1,8 @@
-import Lean4.Vec3
-import Lean4.DotProduct
-import Lean4.CrossProduct
-import Lean4.Add
-import Lean4.Neg
+import Lean4.Geometry.Vec3
+import Lean4.Geometry.DotProduct
+import Lean4.Geometry.CrossProduct
+import Lean4.Geometry.Add
+import Lean4.Geometry.Neg
 
 theorem normSq_eq_of_sum_diff_orthogonal (u v : Vec3)
     (h : Vec3.IsOrthogonal (u.add v) (u.sub v))

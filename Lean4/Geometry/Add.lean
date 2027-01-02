@@ -1,4 +1,4 @@
-import Lean4.Vec3
+import Lean4.Geometry.Vec3
 
 theorem Vec3.add_comm (u v : Vec3) : u.add v = v.add u := by
   unfold Vec3.add

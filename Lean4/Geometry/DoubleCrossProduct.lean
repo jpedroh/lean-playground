@@ -1,7 +1,7 @@
-import Lean4.Vec3
-import Lean4.DotProduct
-import Lean4.CrossProduct
-import Lean4.ScalarTripleProduct
+import Lean4.Geometry.Vec3
+import Lean4.Geometry.DotProduct
+import Lean4.Geometry.CrossProduct
+import Lean4.Geometry.ScalarTripleProduct
 
 def Vec3.doubleCrossProduct (u v w : Vec3) : Vec3 :=
   Vec3.crossProduct u (Vec3.crossProduct v w)

@@ -1,4 +1,4 @@
-import Lean4.Vec3
+import Lean4.Geometry.Vec3
 
 theorem Vec3.smul_assoc (a b : ℝ) (v : Vec3)
     : Vec3.smul a (Vec3.smul b v) = Vec3.smul (a * b) v := by

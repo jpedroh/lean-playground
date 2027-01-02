@@ -1,0 +1,9 @@
+import Lean4.Geometry.Vec3
+import Lean4.Geometry.Add
+import Lean4.Geometry.Neg
+import Lean4.Geometry.Smul
+import Lean4.Geometry.DotProduct
+import Lean4.Geometry.CrossProduct
+import Lean4.Geometry.ScalarTripleProduct
+import Lean4.Geometry.DoubleCrossProduct
+import Lean4.Geometry.Exercises

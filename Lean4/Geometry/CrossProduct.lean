@@ -1,6 +1,6 @@
-import Lean4.Vec3
-import Lean4.DotProduct
-import Lean4.Smul
+import Lean4.Geometry.Vec3
+import Lean4.Geometry.DotProduct
+import Lean4.Geometry.Smul
 
 def Vec3.crossProduct (u v : Vec3) : Vec3 :=
   ⟨u.y * v.z - u.z * v.y, u.z * v.x - u.x * v.z, u.x * v.y - u.y * v.x⟩

@@ -1,5 +1,5 @@
-import Lean4.Vec3
-import Lean4.CrossProduct
+import Lean4.Geometry.Vec3
+import Lean4.Geometry.CrossProduct
 
 def Vec3.scalarTripleProduct (u v w : Vec3) : ℝ :=
   dot u (v.crossProduct w)
