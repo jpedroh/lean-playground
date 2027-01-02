@@ -99,3 +99,23 @@ theorem Vec3.projection_orthogonal (u v : Vec3)
     Vec3.dot_self_ne_zero v h
   rw [div_mul_cancel₀ _ hv_ne]
   ring
+
+theorem Vec3.pythagorean (u v : Vec3)
+    (h : Vec3.dot u v = 0) :
+    Vec3.normSq (Vec3.add u v) =
+    Vec3.normSq u + Vec3.normSq v := by
+  simp only [Vec3.normSq, Vec3.dotProduct_add_left, Vec3.dotProduct_comm v u]
+  rw [h]
+  ring
+
+lemma Vec3.dotProduct_double_neg (u v : Vec3) :
+  Vec3.dot u.neg v.neg = Vec3.dot u v := by
+  unfold Vec3.dot Vec3.neg
+  ring
+
+theorem Vec3.law_of_cosines (u v : Vec3) :
+    Vec3.normSq (Vec3.sub u v) =
+    Vec3.normSq u + Vec3.normSq v -
+      2 * Vec3.dot u v := by
+  simp only [Vec3.normSq, Vec3.sub, Vec3.dotProduct_add_left, Vec3.dotProduct_double_neg, Vec3.dotProduct_comm v.neg u, Vec3.dot_neg_right u v]
+  ring
