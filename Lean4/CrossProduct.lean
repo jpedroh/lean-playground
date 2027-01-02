@@ -1,5 +1,6 @@
 import Lean4.Vec3
 import Lean4.DotProduct
+import Lean4.Smul
 
 def Vec3.crossProduct (u v : Vec3) : Vec3 :=
   ⟨u.y * v.z - u.z * v.y, u.z * v.x - u.x * v.z, u.x * v.y - u.y * v.x⟩
@@ -104,7 +105,7 @@ theorem Vec3.crossProduct_triple (u v w : Vec3) :
   ring
 
 lemma Vec3.smul_negative (k : ℝ) (u : Vec3) :
-  (smul k u).neg = smul (-k) u := by
+  (Vec3.smul k u).neg = Vec3.smul (-k) u := by
     unfold Vec3.smul Vec3.neg
     ring
 
@@ -115,6 +116,6 @@ theorem Vec3.crossProduct_jacobi (u v w : Vec3) :
         (Vec3.crossProduct v (Vec3.crossProduct w u)))
       (Vec3.crossProduct w (Vec3.crossProduct u v))
       = Vec3.zero := by
-  simp [Vec3.crossProduct_triple, Vec3.sub, Vec3.dotProduct_comm, Vec3.add_assoc, Vec3.add_assoc, Vec3.add_comm, Vec3.smul_negative]
+  simp [Vec3.crossProduct_triple, Vec3.sub, Vec3.dotProduct_comm, Vec3.add_comm, Vec3.smul_negative]
   unfold Vec3.add Vec3.dot Vec3.smul Vec3.zero
   ring

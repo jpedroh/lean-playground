@@ -5,6 +5,7 @@ theorem Vec3.add_comm (u v : Vec3) :
   unfold Vec3.add
   ext <;> ring
 
+@[simp]
 theorem Vec3.add_assoc (u v w : Vec3) :
   (u.add v).add w = u.add (v.add w) := by
   unfold Vec3.add
