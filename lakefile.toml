@@ -14,5 +14,10 @@ name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.38.0-rc2"
 
+[[require]]
+name = "leanfmt"
+scope = "duckki"
+rev = "v1.0.7"
+
 [[lean_lib]]
 name = "Lean4"
